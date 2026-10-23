@@ -46,6 +46,20 @@ MM = 1e-3 / UNIT                 # mm -> drawing units
 Z_GND1 = -764                    # In1.Cu top surface (prepreg 76.4 um below F.Cu, z=0)
 F0, FC = 2.35e9, 1.85e9          # Gaussian pulse 0.5 .. 4.2 GHz
 FREQ = np.linspace(0.5e9, 4.2e9, 371)
+# --case=<file>.json (case_xtalk.py): ports at arbitrary pads + the board's passives as lumped elements; excitation band,
+# aggressor runs and dump frequencies from the case. --mincell=15 (um): merge x/y mesh lines closer than this (pinch
+# cells set the timestep; copper edges move by < mincell/2).
+CASE = json.load(open(opts['case'] if os.path.isabs(opts['case']) else os.path.join(here, opts['case']))) if 'case' in opts else None
+MINCELL = float(opts.get('mincell', 0)) * 10    # um -> drawing units
+if CASE:
+    fmin, fmax = CASE['band']
+    F0, FC = fmax / 2, fmax / 2                   # Gaussian covering DC .. fmax
+    FREQ = np.geomspace(fmin, fmax, 301)
+    if 'fdump' not in opts: FDUMP = list(CASE['dumps']['freqs'])
+    if 'kdump' not in opts: KDUMP = 'all'
+    KDUMP_RUNS = set(CASE['dumps']['runs'])       # only these excitations get the curl-H planes
+else:
+    KDUMP_RUNS = None
 NRTS = int(opts.get('nrts', 150000)); TSF = float(opts.get('tsf', 0.9)); USE_PORTS = opts.get('ports')   # --ports=0,1 keeps only those ports
 PRIO = int(opts.get('prio', 0))      # lumped-port priority: below the metal sheets (1) so the pad copper stays PEC at the box faces
 LINE = opts.get('line', '0') == '1'   # --line=1: z-ports as zero-length sheets (single mesh line in y), like the MSL feed resistor
@@ -106,6 +120,29 @@ else:
     for key in ('C5.1', 'C5.2', 'L6.1', 'L6.2', 'L5.1', 'C8.1'):      # C6/C7 (DNI) lands stay as floating copper
         if key in pads: ports.append((key, box(pads[key], 0.05), 'z'))
 json.dump([dict(index=i, name=n, box_mm=b, dir=d, net=pads.get(n, pads.get(n + '.1', {})).get('net', ''), gap=GAP and i > 0) for i, (n, b, d) in enumerate(ports)], open(os.path.join(out, 'ports.json'), 'w'), indent=1)
+PORT_Z = {}
+CASE_ELEMS = []
+if CASE:   # replaces the antenna-study ports
+    Z_IN2c = Z_GND1 - 12650
+    ports = []
+    for cp in CASE['ports']:
+        pd = pads[cp['pad']]
+        ports.append((cp['name'], box(pd, 0.05 if min(pd['x1'] - pd['x0'], pd['y1'] - pd['y0']) > 0.2 else 0.0), 'z'))
+        PORT_Z[cp['name']] = (ZB, Z_IN2c) if pd.get('side') == 'B' else (Z_GND1, 0)   # pad -> nearest ground plane
+    for e in CASE['elements']:
+        a, b = pads.get(e['ref'] + '.1'), pads.get(e['ref'] + '.2')
+        if not a or not b: continue
+        ca, cb = ((a['x0'] + a['x1']) / 2, (a['y0'] + a['y1']) / 2), ((b['x0'] + b['x1']) / 2, (b['y0'] + b['y1']) / 2)
+        if abs(ca[0] - cb[0]) >= abs(ca[1] - cb[1]):
+            l, r = (a, b) if ca[0] < cb[0] else (b, a); yc = (ca[1] + cb[1]) / 2
+            gb, d = (l['x1'], r['x0'], yc, yc), 'x'
+        else:
+            lo, hi = (a, b) if ca[1] < cb[1] else (b, a); xc = (ca[0] + cb[0]) / 2
+            gb, d = (xc, xc, lo['y1'], hi['y0']), 'y'
+        if (gb[1] - gb[0] if d == 'x' else gb[3] - gb[2]) <= 0: continue
+        kind, val = e['kind'], e['value']
+        if kind == 'L' and val >= 100e-9: kind, val = 'C', 3e-12   # power inductors: high impedance in this band -> parasitic C
+        CASE_ELEMS.append((e['ref'], gb, d, kind, val, ZB if a.get('side') == 'B' else 0))
 if USE_PORTS: ports = [ports[int(i)] for i in USE_PORTS.split(',')]
 # --parts=C5:3.6p,L6:2.2n,...  (with --gap=1): put those parts into the FDTD model as lumped L/C elements across their gap
 # instead of ports; gap ports of parts not listed are dropped (open lands). Used for field pictures with the real network.
@@ -119,6 +156,9 @@ ELEMS = [p for p in ports if p[0] in PARTS] if PARTS else []
 if PARTS: ports = [p for p in ports if p[0] in ('modem', 'antenna')]
 N = len(ports)
 print('ports:', [(i, n) for i, (n, _, _) in enumerate(ports)], flush=True)
+if CASE:
+    print(f'case {CASE["name"]}: {N} ports, {len(CASE_ELEMS)} lumped elements, band {CASE["band"][0]/1e6:g} MHz .. {CASE["band"][1]/1e9:g} GHz', flush=True)
+    if ONLY is None: ONLY = [i for i, (n, _, _) in enumerate(ports) if n in set(CASE['excite'])]   # aggressor runs only
 
 def build(excite_idx):
     CSX = ContinuousStructure(); CSX.ReadFromXML(stripped)
@@ -133,10 +173,18 @@ def build(excite_idx):
             if near_lines: zl.remove(min(near_lines, key=lambda z: abs(z - zt)))
             zl.append(zt)
         mesh.SetLines('z', sorted(zl))
+    if MINCELL:
+        for ax in 'xy':
+            ls = sorted(mesh.GetLines(ax)); keep = [ls[0]]
+            for v in ls[1:-1]:
+                if v - keep[-1] >= MINCELL: keep.append(v)
+            if ls[-1] - keep[-1] < MINCELL and len(keep) > 1: keep.pop()
+            keep.append(ls[-1]); mesh.SetLines(ax, keep)
     plist = []
     for i, (name, (x0, x1, y0, y1), d) in enumerate(ports):
         zl = np.array(mesh.GetLines('z')); z_air = float(zl[zl > 0].min())
         z0, z1 = (Z_GND1, 0) if d == 'z' else (0, z_air if GAPZ else 0) if GAP else (0, z_air)
+        if name in PORT_Z: z0, z1 = PORT_Z[name]
         # snap the port box to existing mesh lines (adding lines would create tiny cells and a tiny timestep);
         # gerber2ems already meshes every land at ~40 um, so the snapped box differs from the pad by < 20 um
         def snap(ax, v):
@@ -156,6 +204,12 @@ def build(excite_idx):
         kw = {'L': PARTS[name]} if name.startswith('L') else {'C': PARTS[name]}
         le = CSX.AddLumpedElement(name, ny=d, caps=True, LEtype=0, **kw); le.AddBox(start, stop, priority=PRIO)
         print(f'    part {name} = {PARTS[name]:.3g} across {d}: x {start[0]/MM:.3f}-{stop[0]/MM:.3f} y {start[1]/MM:.3f}-{stop[1]/MM:.3f}', flush=True)
+    for name, (x0, x1, y0, y1), d, kind, val, zc in CASE_ELEMS:   # case mode: the board's passives
+        def snap(ax, v):
+            lines = np.array(mesh.GetLines(ax)); return float(lines[np.argmin(np.abs(lines - v))])
+        start = [snap('x', x0 * MM), snap('y', y0 * MM), zc]; stop = [snap('x', x1 * MM), snap('y', y1 * MM), zc]
+        if (stop[0] - start[0] if d == 'x' else stop[1] - start[1]) <= 0: continue
+        le = CSX.AddLumpedElement(name, ny=d, caps=True, LEtype=0, **{kind: val}); le.AddBox(start, stop, priority=PRIO)
     if DUMP:   # same planes as gerber2ems --export-field cu-outer substrate: top of F.Cu, middle of prepreg 1, core, prepreg 2
         xl, yl = mesh.GetLines('x'), mesh.GetLines('y')
         for name, z in (('e_field_F_Cu', 350), ('e_field_dielectric_1', Z_GND1 // 2), ('e_field_dielectric_2', Z_GND1 - 152 - 6325), ('e_field_dielectric_3', Z_GND1 - 152 - 12650 - 152 - 382)):
@@ -191,7 +245,7 @@ def build(excite_idx):
                         ('h_in2_below', float(zl[zl < Z_IN2].max()))):
             CSX.AddDump(name, dump_type=11, file_type=0, frequency=FDUMP).AddBox([x0, y0, z], [x1, y1, z])
             print(f'    H dump {name} at z = {z / MM * 1000:.1f} um', flush=True)
-    if KDUMP:    # conductor current: total current density curl H (frequency domain) ON each copper sheet's mesh plane;
+    if KDUMP and (KDUMP_RUNS is None or ports[excite_idx][0] in KDUMP_RUNS):    # conductor current: total current density curl H (frequency domain) ON each copper sheet's mesh plane;
         # x the dual-cell height in z it is the sheet current K (A/m) through the conductor's whole depth. Mid-dielectric
         # planes give Jz in the via barrels (via current = integral of Jz over the barrel cells).
         zl = np.array(mesh.GetLines('z'))
@@ -236,7 +290,8 @@ for k in range(N):
         import glob
         for fn in glob.glob(os.path.join(sim_path, 'j_*_p=*.vtr')): os.remove(fn)
     np.savez(os.path.join(out, 'S.npz'), f=FREQ, S=S, names=[n for n, _, _ in ports])
-    print(f'    done; |S{k}{k}| at 0.9/1.8/3.5 GHz: ' + ' '.join(f'{20*np.log10(abs(S[k,k,np.argmin(np.abs(FREQ-f))])):.1f}' for f in (0.9e9, 1.8e9, 3.5e9)) + ' dB', flush=True)
+    fr_rep = (10e6, 100e6, 1e9) if CASE else (0.9e9, 1.8e9, 3.5e9)
+    print(f'    done; |S{k}{k}| at ' + '/'.join(f'{f/1e9:g}' for f in fr_rep) + ' GHz: ' + ' '.join(f'{20*np.log10(abs(S[k,k,np.argmin(np.abs(FREQ-f))])):.1f}' for f in fr_rep) + ' dB', flush=True)
 
 if not USE_PORTS and np.all(np.isfinite(S)):
     import skrf as rf

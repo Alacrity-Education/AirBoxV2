@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whole-board gerber2ems project (all copper, the full board outline) with a scaled mesh.
 
-    python3 build_board.py <name> <optimal_um> <inter_layers> [--neck] [--board=PATH] [--perpendicular=um] [--max=um] [--pixel_size=um]
+    python3 build_board.py <name> <optimal_um> <inter_layers> [--neck] [--board=PATH] [--perpendicular=um] [--max=um] [--pixel_size=um] [--netsfile=FILE]
     e.g. python3 build_board.py board20 20 4 ; python3 build_board.py board13 13 6
 
 Copies the board, refills the zones, sets the aux origin to the outline's bottom-left corner and exports gerbers (X2),
@@ -86,6 +86,11 @@ for k in ('perpendicular', 'max', 'pixel_size'):   # --perpendicular=75 --max=40
 g['margin']['from_trace'] = False   # size the simulation box to the whole board outline, not the RF traces + margin
 cfg['ports'] = [dict(cfg['ports'][0], width=140, length=600)]
 cfg['traces'] = [{"start": 0, "stop": 0, "name": "RF_FEED", "nets": ["/RF_ANT", "/Antenna/ANT_FEED", "/Antenna/ANT_MID"]}]
+nf = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--netsfile=')), None)   # nets refined to <optimal> (one per line)
+if nf:
+    nets = [l.strip() for l in open(nf if os.path.isabs(nf) else f'{HERE}/{nf}') if l.strip()]
+    cfg['traces'] = [{"start": 0, "stop": 0, "name": "REFINED", "nets": nets}]
+    print(f'{len(nets)} refined nets from {nf}')
 json.dump(cfg, open(f'{HERE}/{NAME}/simulation.json', 'w'), indent=4)
 print('grid', {k: g[k] for k in ('optimal', 'diagonal', 'perpendicular', 'max', 'inter_layers')}, 'pixel', cfg.get('pixel_size'))
 print(sorted(os.listdir(fab)))

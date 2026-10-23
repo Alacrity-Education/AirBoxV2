@@ -26,3 +26,8 @@ board*/fab/
 # conductor_current.py outputs (run_*/cc/ is covered above) and the test runs
 */cc_super_*/
 */ktest*/
+xtalk*/fab/
+xtalk*/ems/
+xtalk*/smoke/
+board5n/
+board10n/

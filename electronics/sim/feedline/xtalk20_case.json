@@ -1,0 +1,990 @@
+{
+ "name": "xtalk20",
+ "board": "airbox.kicad_pcb",
+ "ports": [
+  {
+   "name": "SCL@U1",
+   "pad": "U1.50",
+   "net": "SCL",
+   "role": "aggressor",
+   "group": "i2c"
+  },
+  {
+   "name": "SDA@U1",
+   "pad": "U1.49",
+   "net": "SDA",
+   "role": "aggressor",
+   "group": "i2c"
+  },
+  {
+   "name": "LED_CLK@U1",
+   "pad": "U1.58",
+   "net": "LED_CLK",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "LED_MOSI@U1",
+   "pad": "U1.59",
+   "net": "LED_MOSI",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q0@U6",
+   "pad": "U6.3",
+   "net": "Net-(U6-Q0)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q1@U6",
+   "pad": "U6.4",
+   "net": "Net-(U6-Q1)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q2@U6",
+   "pad": "U6.5",
+   "net": "Net-(U6-Q2)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q3@U6",
+   "pad": "U6.6",
+   "net": "Net-(U6-Q3)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q4@U6",
+   "pad": "U6.10",
+   "net": "Net-(U6-Q4)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "Q5@U6",
+   "pad": "U6.11",
+   "net": "Net-(U6-Q5)",
+   "role": "aggressor",
+   "group": "sr"
+  },
+  {
+   "name": "VCC@U6",
+   "pad": "U6.14",
+   "net": "+3V3",
+   "role": "aggressor",
+   "group": "sr_supply"
+  },
+  {
+   "name": "U3_SW1",
+   "pad": "L1.1",
+   "net": "Net-(U3-SW1)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U3_SW2",
+   "pad": "L1.2",
+   "net": "Net-(U3-SW2)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U3_SYS",
+   "pad": "L7.1",
+   "net": "Net-(U3-SYS)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U10_L1",
+   "pad": "L3.2",
+   "net": "Net-(U10-L1)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U10_L2",
+   "pad": "L3.1",
+   "net": "Net-(U10-L2)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U10_VOUT",
+   "pad": "C42.1",
+   "net": "+3V3",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U2_SW",
+   "pad": "L2.1",
+   "net": "Net-(U2-SW)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "U2_VOUT",
+   "pad": "C32.2",
+   "net": "Net-(J8-Pin_2)",
+   "role": "aggressor",
+   "group": "reg"
+  },
+  {
+   "name": "SCL@IC1",
+   "pad": "IC1.3",
+   "net": "SCL",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "SCL@J9",
+   "pad": "J9.4",
+   "net": "SCL",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "SCL@U3",
+   "pad": "U3.14",
+   "net": "SCL",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "SDA@IC1",
+   "pad": "IC1.2",
+   "net": "SDA",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "SDA@J9",
+   "pad": "J9.3",
+   "net": "SDA",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "SDA@U3",
+   "pad": "U3.15",
+   "net": "SDA",
+   "role": "victim",
+   "group": "i2c"
+  },
+  {
+   "name": "LED_CLK@U6",
+   "pad": "U6.8",
+   "net": "LED_CLK",
+   "role": "victim",
+   "group": "sr"
+  },
+  {
+   "name": "LED_MOSI@U6",
+   "pad": "U6.1",
+   "net": "LED_MOSI",
+   "role": "victim",
+   "group": "sr"
+  },
+  {
+   "name": "BTN1@U1",
+   "pad": "U1.11",
+   "net": "BTN1",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BTN1@SW1",
+   "pad": "SW1.1",
+   "net": "BTN1",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BTN2@U1",
+   "pad": "U1.12",
+   "net": "BTN2",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BTN2@SW2",
+   "pad": "SW2.1",
+   "net": "BTN2",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BTNCASE@U1",
+   "pad": "U1.78",
+   "net": "BTNCASE",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BTNCASE@SW3",
+   "pad": "SW3.1",
+   "net": "BTNCASE",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_SCK@U1",
+   "pad": "U1.73",
+   "net": "FLASH_SCK",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_SCK@U5",
+   "pad": "U5.6",
+   "net": "FLASH_SCK",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_MOSI@U1",
+   "pad": "U1.70",
+   "net": "FLASH_MOSI",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_MOSI@U5",
+   "pad": "U5.5",
+   "net": "FLASH_MOSI",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_MISO@U1",
+   "pad": "U1.72",
+   "net": "FLASH_MISO",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_MISO@U5",
+   "pad": "U5.2",
+   "net": "FLASH_MISO",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_CS@U1",
+   "pad": "U1.2",
+   "net": "FLASH_CS",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "FLASH_CS@U5",
+   "pad": "U5.1",
+   "net": "FLASH_CS",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BRIDGE_SLPZ@U1",
+   "pad": "U1.48",
+   "net": "BRIDGE_SLPZ",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BRIDGE_SLPZ@IC1",
+   "pad": "IC1.1",
+   "net": "BRIDGE_SLPZ",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-SWCLK/TCK@U1",
+   "pad": "U1.3",
+   "net": "Net-(J5-SWCLK{slash}TCK)",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-SWCLK/TCK@J5",
+   "pad": "J5.4",
+   "net": "Net-(J5-SWCLK{slash}TCK)",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-SWDIO/TMS@U1",
+   "pad": "U1.4",
+   "net": "Net-(J5-SWDIO{slash}TMS)",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-SWDIO/TMS@J5",
+   "pad": "J5.2",
+   "net": "Net-(J5-SWDIO{slash}TMS)",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-RESET@U1",
+   "pad": "U1.9",
+   "net": "Net-(J5-~{RESET})",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "J5-RESET@J5",
+   "pad": "J5.10",
+   "net": "Net-(J5-~{RESET})",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "SENSOR-POWER@U1",
+   "pad": "U1.57",
+   "net": "SENSOR-POWER",
+   "role": "victim",
+   "group": "gpio"
+  },
+  {
+   "name": "BQ_INT@U3",
+   "pad": "U3.21",
+   "net": "BQ_INT",
+   "role": "victim",
+   "group": "gpio"
+  }
+ ],
+ "elements": [
+  {
+   "ref": "C1",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "1u: mounting ESL only"
+  },
+  {
+   "ref": "C13",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "47n: mounting ESL only"
+  },
+  {
+   "ref": "C14",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "47n: mounting ESL only"
+  },
+  {
+   "ref": "C15",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "2.2u: mounting ESL only"
+  },
+  {
+   "ref": "C16",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "2.2u: mounting ESL only"
+  },
+  {
+   "ref": "C17",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C18",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C19",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C2",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "1u: mounting ESL only"
+  },
+  {
+   "ref": "C20",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C21",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C22",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C23",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C24",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C25",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C26",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C27",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C28",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C29",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C30",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "1n: mounting ESL only"
+  },
+  {
+   "ref": "C31",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10n: mounting ESL only"
+  },
+  {
+   "ref": "C32",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C33",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C34",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C35",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C36",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C37",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C38",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C39",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C4",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "4.7u: mounting ESL only"
+  },
+  {
+   "ref": "C42",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C43",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C44",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C45",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10n: mounting ESL only"
+  },
+  {
+   "ref": "C46",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C47",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "100n: mounting ESL only"
+  },
+  {
+   "ref": "C48",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C49",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C5",
+   "kind": "C",
+   "value": 2.4e-12,
+   "note": "2.4pF"
+  },
+  {
+   "ref": "C50",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C51",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C52",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C53",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C54",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C55",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C56",
+   "kind": "L",
+   "value": 6e-10,
+   "note": "10u: mounting ESL only"
+  },
+  {
+   "ref": "C8",
+   "kind": "C",
+   "value": 3e-13,
+   "note": "0.3pF"
+  },
+  {
+   "ref": "D1",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "D2",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "D3",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "D4",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "D5",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "D6",
+   "kind": "R",
+   "value": 10.0,
+   "note": "LED, on: ~10 ohm dynamic"
+  },
+  {
+   "ref": "L1",
+   "kind": "L",
+   "value": 1e-06,
+   "note": "1u"
+  },
+  {
+   "ref": "L2",
+   "kind": "L",
+   "value": 1e-06,
+   "note": "1u"
+  },
+  {
+   "ref": "L3",
+   "kind": "L",
+   "value": 1.5e-06,
+   "note": "1.5u"
+  },
+  {
+   "ref": "L4",
+   "kind": "L",
+   "value": 22.0,
+   "note": "22"
+  },
+  {
+   "ref": "L5",
+   "kind": "L",
+   "value": 2.4000000000000003e-08,
+   "note": "24nH"
+  },
+  {
+   "ref": "L6",
+   "kind": "L",
+   "value": 1e-09,
+   "note": "1.0nH"
+  },
+  {
+   "ref": "L7",
+   "kind": "L",
+   "value": 1e-06,
+   "note": "1u"
+  },
+  {
+   "ref": "R1",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R12",
+   "kind": "R",
+   "value": 5100.0,
+   "note": "5.1k"
+  },
+  {
+   "ref": "R13",
+   "kind": "R",
+   "value": 5100.0,
+   "note": "5.1k"
+  },
+  {
+   "ref": "R14",
+   "kind": "R",
+   "value": 100.0,
+   "note": "100"
+  },
+  {
+   "ref": "R15",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R16",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R17",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R19",
+   "kind": "R",
+   "value": 24000.0,
+   "note": "24k"
+  },
+  {
+   "ref": "R2",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R20",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R21",
+   "kind": "R",
+   "value": 4700.0,
+   "note": "4.7k"
+  },
+  {
+   "ref": "R22",
+   "kind": "R",
+   "value": 6040.0,
+   "note": "6.04k"
+  },
+  {
+   "ref": "R23",
+   "kind": "R",
+   "value": 5100.0,
+   "note": "5.1k"
+  },
+  {
+   "ref": "R24",
+   "kind": "R",
+   "value": 30000.0,
+   "note": "30k"
+  },
+  {
+   "ref": "R25",
+   "kind": "R",
+   "value": 100.0,
+   "note": "100"
+  },
+  {
+   "ref": "R26",
+   "kind": "R",
+   "value": 6040.0,
+   "note": "6.04k"
+  },
+  {
+   "ref": "R27",
+   "kind": "R",
+   "value": 200000.0,
+   "note": "200K"
+  },
+  {
+   "ref": "R28",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R29",
+   "kind": "R",
+   "value": 68000.0,
+   "note": "68k"
+  },
+  {
+   "ref": "R3",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R30",
+   "kind": "R",
+   "value": 22000.0,
+   "note": "22k"
+  },
+  {
+   "ref": "R31",
+   "kind": "R",
+   "value": 10000.0,
+   "note": "10k"
+  },
+  {
+   "ref": "R32",
+   "kind": "R",
+   "value": 68000.0,
+   "note": "68k"
+  },
+  {
+   "ref": "R33",
+   "kind": "R",
+   "value": 0.3,
+   "note": "0.3"
+  },
+  {
+   "ref": "R34",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R35",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R36",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R37",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R38",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R39",
+   "kind": "R",
+   "value": 1000.0,
+   "note": "1k"
+  },
+  {
+   "ref": "R4",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R5",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R6",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R7",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R8",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  },
+  {
+   "ref": "R9",
+   "kind": "R",
+   "value": 0.05,
+   "note": "0R"
+  }
+ ],
+ "excite": [
+  "SCL@U1",
+  "SDA@U1",
+  "LED_CLK@U1",
+  "LED_MOSI@U1",
+  "Q0@U6",
+  "Q1@U6",
+  "Q2@U6",
+  "Q3@U6",
+  "Q4@U6",
+  "Q5@U6",
+  "VCC@U6",
+  "U3_SW1",
+  "U3_SW2",
+  "U3_SYS",
+  "U10_L1",
+  "U10_L2",
+  "U10_VOUT",
+  "U2_SW",
+  "U2_VOUT"
+ ],
+ "dumps": {
+  "runs": [
+   "SCL@U1",
+   "SDA@U1",
+   "LED_CLK@U1",
+   "LED_MOSI@U1",
+   "Q0@U6",
+   "Q1@U6",
+   "Q2@U6",
+   "Q3@U6",
+   "Q4@U6",
+   "Q5@U6",
+   "VCC@U6"
+  ],
+  "freqs": [
+   1000000.0,
+   3000000.0,
+   10000000.0,
+   30000000.0,
+   100000000.0,
+   300000000.0,
+   1000000000.0
+  ]
+ },
+ "band": [
+  1000000.0,
+  1000000000.0
+ ]
+}
