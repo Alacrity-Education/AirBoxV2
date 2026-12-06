@@ -3,6 +3,9 @@
 Two frozen openEMS cases with known CPU runtime, each self-contained: geometry, stackup, ports, the exact `sim_pi.py`
 that produced the reference (commit faa1bc8), and the reference outputs to validate a new engine against.
 
+> The generated data (`ems/geometry/`, `fab/stackup.json`, `reference/`) was removed from the working tree to keep
+> the repo to method and scripts; it is still in history at commit 7bb8548 (`git checkout 7bb8548 -- bench/`).
+
 | case | what | mesh | dt | steps | solver time | wall | rate |
 |---|---|---|---|---|---|---|---|
 | `board20n_p7` (production) | whole-board 20 µm model, antenna feed + tuning network, 8 ports, excite C7 | 921×708×44 = 28.69 Mcells | 21.97 fs | 104 258 (−60 dB end criterion) | 14 310.7 s | **4.21 h** | 208 MC/s |
