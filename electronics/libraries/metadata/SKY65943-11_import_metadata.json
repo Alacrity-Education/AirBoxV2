@@ -1,0 +1,86 @@
+{
+  "part_name": "SKY65943-11",
+  "library_name": "Components",
+  "symbol_library_name": "Components",
+  "footprint_library_name": "Components",
+  "project_root": "/home/alex.lucaci/Projects/AirBoxV2/electronics",
+  "source_zip": "/home/alex.lucaci/Downloads/ul_SKY65943-11.zip",
+  "imported_at": "2026-11-01T21:45:34",
+  "imported_assets": {
+    "selected_symbol_library": "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.kicad_sym",
+    "selected_footprint_library": "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.pretty",
+    "selected_model_library": "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/3dmodels",
+    "symbol_libraries": [
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.kicad_sym"
+    ],
+    "source_symbol_libraries": [
+      "KiCADv6/2026-11-01_19-44-35.kicad_sym"
+    ],
+    "merged_symbols": [
+      {
+        "target_symbol_library": "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.kicad_sym",
+        "merged_symbol_names": [
+          "SKY65943-11"
+        ],
+        "replaced_existing_symbols": [],
+        "updated": true,
+        "message": "Merged 1 symbol(s)."
+      }
+    ],
+    "footprints": [
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.pretty/MCM10_2.5X2.5_SKY.kicad_mod"
+    ],
+    "models_3d": [],
+    "datasheets": [],
+    "source_zip": "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/source_zips/SKY65943-11_ul_SKY65943-11.zip",
+    "metadata": null,
+    "3d_path_fix": {
+      "updated_footprints": [],
+      "skipped_footprints": [
+        "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.pretty/MCM10_2.5X2.5_SKY.kicad_mod"
+      ],
+      "available_models": [],
+      "model_matches": []
+    },
+    "library_table_update": {
+      "footprint_table_updated": false,
+      "symbol_tables_updated": [],
+      "symbol_tables_skipped": [
+        "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.kicad_sym"
+      ]
+    },
+    "symbol_footprint_link": [
+      {
+        "symbol_library": "/home/alex.lucaci/Projects/AirBoxV2/electronics/Components.kicad_sym",
+        "updated": true,
+        "symbol_name": "SKY65943-11",
+        "default_footprint": "Components:MCM10_2.5X2.5_SKY",
+        "footprint_filters": [
+          "Components:MCM10_2.5X2.5_SKY"
+        ],
+        "ki_fp_filters_value": "Components:MCM10_2.5X2.5_SKY",
+        "filter_mode": "exact",
+        "include_default_in_filters": true,
+        "available_footprints": [
+          "Components:MCM10_2.5X2.5_SKY"
+        ]
+      }
+    ],
+    "symbol_style_update": null,
+    "backups": [
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/backups/2026-11-01_21-45-34/Components.kicad_sym",
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/backups/2026-11-01_21-45-34/Components.kicad_sym",
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/backups/2026-11-01_21-45-34/Components.pretty/MCM10_2.5X2.5_SKY.kicad_mod",
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/backups/2026-11-01_21-45-34/fp-lib-table",
+      "/home/alex.lucaci/Projects/AirBoxV2/electronics/libraries/backups/2026-11-01_21-45-34/sym-lib-table"
+    ],
+    "skipped_existing": false,
+    "existing_assets": {
+      "already_exists": false,
+      "source_symbol_names": [
+        "SKY65943-11"
+      ],
+      "existing_footprints": []
+    }
+  }
+}

@@ -701,7 +701,7 @@
         "uuid": "512e9957-9b26-460b-b40e-e78e43ac258f"
       }
     ],
-    "used_designators": "#PWR6,#PWR16-18,#PWR27,#PWR29,#PWR33-54,#PWR81-86,#PWR88,AE1,ANT1,C1-5,C31-34,C43-47,D1-8,IC1,J4-6,J9-10,L2,L4-5,Q1,R14-17,R21,R27,R31-32,R34-41,SW1-4,U1-2,U4-6",
+    "used_designators": "#PWR2,#PWR6-10,#PWR16-18,#PWR27,#PWR29,#PWR33-54,#PWR81-86,#PWR88,AE1,ANT1,C1-5,C31-34,C40-41,C43-47,C57-61,D1-8,FB1,IC1,J4-6,J9-10,J12,L2,L4-5,L8-9,Q1,R14-17,R21,R27,R31-32,R34-41,SW1-4,U1-2,U4-7",
     "variants": []
   },
   "sheets": [
@@ -712,6 +712,10 @@
     [
       "ffa59333-79f0-5a96-91f8-565e1329e8ba",
       "Antenna"
+    ],
+    [
+      "83a15a86-9c9c-4bcd-b8d3-af55c98eaa7a",
+      "GPS"
     ]
   ],
   "text_variables": {},
