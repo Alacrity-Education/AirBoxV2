@@ -10736,6 +10736,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "BOM REVIEW NOTES (2026-12-08, part numbers from KINA: LCSC / TME / Mouser)\n\nOPEN ISSUES - need a decision:\n* U5 pins 3 (WP#) and 7 (HOLD#/RESET#) carry no-connect flags. GD25Q128E ships with QE=0 and has no internal\n  pull-ups: a floating HOLD# stalls SPI transfers, a floating WP# can block status-register writes.\n  Fix: tie both to +3V3 (directly or via 10k). nRF9151 has no QSPI, so IO2/IO3 are never used.\n* J9 (SEN66) / J10 (DS18B20): LCSC codes are JST PH 2.0mm headers (B6B/B3B-PH-K-S),\n  but the footprints are 2.54mm right-angle pin headers. One of them is wrong.\n* TH1: LCSC C524451 is a bare 0603 NTC (NTCG164BH103JT1), but the footprint is a JST PH 2-pin connector.\n* U3 is set to in_bom=no, so it is missing from the BOM.\n* J3: Mouser stocks only USB4125-GF-A-0190, so no Mouser number was set.\n* D1-D6: no colour was specified; green LTST-C191KGKT chosen (Vf ~2V, ~1.2mA with 1k at 3V3).\n\nCORRECTED LCSC CODES (old code did not match value/footprint):\n* U10: C2876599 was TPS630701 (fixed 5V) -> TPS63070RNMR C109322 (adjustable, FB divider R29/R30)\n* R14, R15-R17, R21: old codes were 2010 size -> 0603 Yageo RC0603FR\n* R19: old code was 25k 0.1% -> 24k RC0603FR-0724KL\n* R33: old code was 100R -> 0.3R RL0603FR-070R3L\n* C36, C38: old code was 0805 -> 0603 CL10A106MA8NRNC\n\nU5: W25Q128JVSIQ -> GD25Q128ESIGR (pin- and footprint-compatible, SOP8 208mil; JEDEC ID C8 40 18)."
+		(exclude_from_sim no)
+		(at 305 100 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9fa6de18-b6a4-4116-b629-4e095b1c3808")
+	)
 	(text "V_ILIM_HIZ = 1+0.8*TARGET_INPUT_CURRENT\nREGN = 4.8V"
 		(exclude_from_sim no)
 		(at -84.582 -94.742 0)
@@ -22266,6 +22277,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1002T5E"
+			(at -35.56 -96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32a18aa4-9a46-4e35-8558-86975344ba93")
 		)
@@ -22508,6 +22530,17 @@
 		)
 		(property "LCSC" "C25804"
 			(at 119.38 64.77 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 119.38 66.0399 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22794,6 +22827,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 30.734 -83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 30.734 -83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ef93931e-5f91-40ff-b263-7723649cd3de")
 		)
@@ -22888,6 +22943,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 35.56 -130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 37.846 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 37.846 -132.588 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23241,6 +23318,17 @@
 				)
 			)
 		)
+		(property "MPN" "AO3400A"
+			(at -58.42 -143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aefa2475-8cef-4df6-83a3-e8d1ef63cd0f")
 		)
@@ -23426,6 +23514,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 98.806 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 98.806 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "3e0f527b-c11c-41c8-a0ed-5a5518a50a1d")
 		)
@@ -23507,6 +23617,39 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 69.85 -26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 66.802 -25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 66.802 -25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 66.802 -25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23609,6 +23752,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at 297.18 -115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 297.18 -118.11 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23855,8 +24009,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -19.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -16.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -16.51 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23949,6 +24125,28 @@
 			)
 		)
 		(property "LCSC" "C85973"
+			(at 101.854 149.098 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 101.854 149.098 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM1885C1H103JA1D"
 			(at 101.854 149.098 0)
 			(hide yes)
 			(show_name no)
@@ -24231,6 +24429,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF1000T5E"
+			(at 53.34 -82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e7f412e5-fe54-4e20-9b44-c4d75ff05b4d")
 		)
@@ -24312,6 +24521,39 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 59.69 -24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 56.642 -22.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 56.642 -22.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 56.642 -22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24415,6 +24657,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at -27.94 -130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at -25.654 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at -25.654 -132.588 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24528,6 +24792,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 284.226 -113.792 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 284.226 -113.792 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2042893a-04cb-463f-8d22-eca2e54a3742")
 		)
@@ -24612,6 +24898,28 @@
 		)
 		(property "LCSC" "C96446"
 			(at 105.664 61.722 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 105.664 65.532 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 105.664 65.532 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24778,8 +25086,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -24.13 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -24.13 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24868,8 +25198,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2960917"
+		(property "LCSC" "C98220"
 			(at 246.126 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 243.84 49.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0710KL"
+			(at 243.84 49.53 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24982,6 +25334,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at -34.544 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at -34.544 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4635c5ea-c556-4d3c-b5e9-309600fedbf9")
 		)
@@ -25085,6 +25459,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10B473KB8NNNC"
+			(at 21.336 -113.284 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10B473KB8NNNC"
+			(at 21.336 -113.284 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2b54910f-f5fa-4d9d-8b85-967384f6ddd3")
 		)
@@ -25158,6 +25554,39 @@
 		)
 		(property "Description" "3 channel EMI filters with integrated ESD protection for SIM Card Interface, USON-8"
 			(at 78.74 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPD3F303DPVR"
+			(at 80.8833 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "595-TPD3F303DPVR"
+			(at 80.8833 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2865991"
+			(at 80.8833 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25283,6 +25712,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at -295.91 -102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at -298.196 -104.648 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at -298.196 -104.648 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25686,8 +26137,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -16.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -13.97 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -13.97 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25871,6 +26344,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at -327.66 -93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ETA3000D2I"
+			(at -324.2467 -102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26081,6 +26565,17 @@
 				)
 			)
 		)
+		(property "MPN" "APS0420M1R0A"
+			(at -300.99 -94.996 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67ff5a01-e068-4c11-aa35-3d6fa039a322")
 		)
@@ -26160,8 +26655,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2960917"
+		(property "LCSC" "C98220"
 			(at 192.786 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 190.5 45.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0710KL"
+			(at 190.5 45.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26242,6 +26759,39 @@
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 27.94 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3U-1000P"
+			(at 27.94 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "653-B3U-1000P"
+			(at 27.94 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C231329"
+			(at 27.94 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26410,7 +26960,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2876599"
+		(property "LCSC" "C109322"
 			(at 323.85 -128.27 0)
 			(hide yes)
 			(show_name no)
@@ -26423,6 +26973,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 323.85 -128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS63070RNMR"
+			(at 341.884 -128.524 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "595-TPS63070RNMR"
+			(at 341.884 -128.524 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26557,6 +27129,17 @@
 		)
 		(property "LCSC" "C15127"
 			(at 209.55 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 207.01 39.37 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26752,6 +27335,17 @@
 				)
 			)
 		)
+		(property "MPN" "FRC0603F3002TS"
+			(at -10.16 -74.9301 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6fa1c235-d521-42b3-a6d7-1435ed7ad07b")
 		)
@@ -26910,7 +27504,7 @@
 				)
 			)
 		)
-		(property "Mouser" "BLM18SD220SN1D"
+		(property "LCSC" "C710389"
 			(at 100.33 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -26921,8 +27515,19 @@
 				)
 			)
 		)
-		(property "LCSC" "C710389"
-			(at 100.33 58.42 90)
+		(property "MPN" "BLM18SD220SN1D"
+			(at 100.33 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-BLM18SD220SN1D"
+			(at 100.33 54.61 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27102,6 +27707,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 156.718 69.342 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at 156.718 69.342 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "526a8e36-f238-45b6-afdc-349cef3cf2b2")
 		)
@@ -27205,6 +27832,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 81.026 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 81.026 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f522035d-b71d-4c2c-ae74-6247c14c5190")
 		)
@@ -27284,8 +27933,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2999598"
+		(property "LCSC" "C99782"
 			(at 260.604 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-074K7L"
+			(at 262.89 54.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-074K7L"
+			(at 262.89 54.61 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27398,6 +28069,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 55.626 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 55.626 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cf3dd667-3c65-436a-bb2a-c8d528ec1295")
 		)
@@ -27480,7 +28173,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C96446"
 			(at 274.066 -113.792 0)
 			(hide yes)
 			(show_name no)
@@ -27493,6 +28186,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 271.78 -115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 274.066 -113.792 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 274.066 -113.792 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27685,6 +28400,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 397.256 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 397.256 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0f432bf4-d791-4ae4-a092-a8ba31588f83")
 		)
@@ -27767,7 +28504,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C96446"
 			(at 263.906 -113.792 0)
 			(hide yes)
 			(show_name no)
@@ -27780,6 +28517,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 261.62 -115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 263.906 -113.792 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 263.906 -113.792 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27883,6 +28642,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 13.97 -95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 16.256 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at 16.256 -97.028 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28051,6 +28832,39 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 69.85 -16.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 66.802 -15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 66.802 -15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 66.802 -15.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28309,6 +29123,28 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "SIM8075-6-1-12-00-A"
+			(at 33.02 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "640-SIM8075-611200A"
+			(at 33.02 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "C2"
 			(uuid "e6669e6f-0579-453a-a883-6cdd0abfb2e6")
 		)
@@ -28447,6 +29283,17 @@
 				)
 			)
 		)
+		(property "MPN" "AO3400A"
+			(at -45.72 -160.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5fe22835-606f-4782-8493-f93c0b0e94ae")
 		)
@@ -28533,7 +29380,7 @@
 				)
 			)
 		)
-		(property "Mouser" "GRM188Z71A475ME15D"
+		(property "LCSC" "C913474"
 			(at 124.46 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -28544,8 +29391,19 @@
 				)
 			)
 		)
-		(property "LCSC" "C913474"
-			(at 124.46 72.39 0)
+		(property "MPN" "GRM188Z71A475KE15D"
+			(at 121.92 73.6599 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM188Z71A475KE5D"
+			(at 121.92 73.6599 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28659,6 +29517,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 394.716 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 394.716 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "277f3950-d0f8-4498-91e1-508ec9f251b1")
 		)
@@ -28753,6 +29633,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 15.24 -129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10B473KB8NNNC"
+			(at 20.066 -127.254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10B473KB8NNNC"
+			(at 20.066 -127.254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28942,6 +29844,17 @@
 				)
 			)
 		)
+		(property "MPN" "FRC0603F2003TS"
+			(at -344.17 -85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4df749f4-b3ec-4ced-b790-15d982aa8916")
 		)
@@ -29122,6 +30035,17 @@
 				)
 			)
 		)
+		(property "MPN" "APS0420M1R5A"
+			(at 323.85 -136.398 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c0ae9379-1774-4885-bfd9-b4c363237240")
 		)
@@ -29226,6 +30150,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 388.366 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 388.366 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5012d6cc-8635-4ed3-93a5-0dd6878d08d1")
 		)
@@ -29319,8 +30265,19 @@
 				)
 			)
 		)
-		(property "Mouser" "CC603KRX7R8BB105"
-			(at 69.85 63.5 0)
+		(property "MPN" "CC0603KRX7R8BB105"
+			(at 73.66 64.7699 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R8BB105"
+			(at 73.66 64.7699 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29413,6 +30370,28 @@
 		)
 		(property "LCSC" "C96446"
 			(at 93.726 61.722 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 93.726 65.278 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 93.726 65.278 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29516,6 +30495,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 38.1 -85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 39.878 -83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 39.878 -83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29706,6 +30707,17 @@
 				)
 			)
 		)
+		(property "MPN" "APS0420M1R0A"
+			(at 66.04 -100.33 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d3a6ae28-73d0-4aed-b116-40fb885a5c8e")
 		)
@@ -29859,6 +30871,39 @@
 		)
 		(property "Description" "Low power SiP with integrated LTE-M/NB-IoT and DECT NR+ modem, and GNSS, 1.7..5.5V, 1 MB flash, 256 kB RAM,  LGA-80-33EP"
 			(at 133.604 192.024 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NRF9151-LACA-R7"
+			(at 135.4933 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "949-NRF9151-LACA-R7"
+			(at 135.4933 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22397843"
+			(at 135.4933 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30304,6 +31349,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 46.736 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 46.736 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cd817b27-9908-4d5d-b76b-e973dfe9ec1a")
 		)
@@ -30377,6 +31444,39 @@
 		)
 		(property "Description" "8-bit serial-in parallel-out shift register"
 			(at 31.75 -19.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "74HC164PW,118"
+			(at 33.8933 -31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "771-74HC164PW-T"
+			(at 33.8933 -31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5612"
+			(at 33.8933 -31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30604,6 +31704,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF6041T5E"
+			(at -56.642 -65.786 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6ed90cda-949d-477d-970f-74611bb82eeb")
 		)
@@ -30779,8 +31890,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -19.05 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -19.05 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31358,6 +32491,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF6802T5E"
+			(at 207.01 120.6499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1ee37b6b-9897-4173-a8a3-2c2de3592fc5")
 		)
@@ -31461,6 +32605,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at -312.928 -100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM1885C1H103JA1D"
+			(at -312.928 -100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "af8a7906-b50d-4a41-bcac-c9f004f40a32")
 		)
@@ -31532,6 +32698,39 @@
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 250.19 -6.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TSW-104-08-T-S-RA"
+			(at 248.92 1.27 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "200-TSW10408TSRA"
+			(at 248.92 1.27 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7402910"
+			(at 248.92 1.27 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31642,6 +32841,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at -67.31 -111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KO8NNNC"
+			(at -65.024 -109.982 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A225KO8NNNC"
+			(at -65.024 -109.982 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31823,6 +33044,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 15.24 -83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10B102KB8NNNC"
+			(at 20.828 -82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10B102KB8NNNC"
+			(at 20.828 -82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32093,6 +33336,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 376.936 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 376.936 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d7cc5ed5-84cf-4dd1-bae6-9c78dc0b7019")
 		)
@@ -32187,6 +33452,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at -55.88 -111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KO8NNNC"
+			(at -50.038 -109.982 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A225KO8NNNC"
+			(at -50.038 -109.982 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32378,6 +33665,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at -44.704 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at -44.704 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a4e8c486-7258-4940-a9ea-916948e356aa")
 		)
@@ -32480,6 +33789,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF6041T5E"
+			(at -73.66 -66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1e3b1985-bf0b-4d96-90d2-27009220938d")
 		)
@@ -32572,6 +33892,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 61.976 65.278 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 61.976 65.278 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1e00a279-a22a-46c0-9ec2-69bf7b3d4e9e")
 		)
@@ -32651,8 +33993,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -26.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32765,6 +34129,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 26.416 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 26.416 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "b629c32c-ae20-4fac-99f7-2561ab4cdcb4")
 		)
@@ -32860,6 +34246,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at -209.55 -123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at -207.01 -121.9201 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33052,6 +34449,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 379.476 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 379.476 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4393f29f-2c9b-424c-a45f-9abe23194ef3")
 		)
@@ -33223,8 +34642,19 @@
 				)
 			)
 		)
-		(property "Mouser" "CC603KRX7R8BB105"
-			(at 80.01 63.5 0)
+		(property "MPN" "CC0603KRX7R8BB105"
+			(at 83.82 64.7699 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R8BB105"
+			(at 83.82 64.7699 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33481,6 +34911,39 @@
 				)
 			)
 		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 56.642 -12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 56.642 -12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 56.642 -12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4d8506c0-9564-42c0-9e0a-b661cee913b7")
 		)
@@ -33576,6 +35039,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at -295.91 -82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at -298.196 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at -298.196 -84.328 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33768,6 +35253,17 @@
 				)
 			)
 		)
+		(property "MPN" "AO3400A"
+			(at -58.42 -160.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "df241bd0-6c2d-4069-b483-3663ebd2308b")
 		)
@@ -33940,8 +35436,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C54974094"
+		(property "LCSC" "C137760"
 			(at -30.48 -107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0724KL"
+			(at -35.56 -106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0724KL"
+			(at -35.56 -106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34125,6 +35643,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at -36.83 -143.51 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at -45.72 -143.51 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34399,6 +35928,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF2202T5E"
+			(at 367.03 -101.6001 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "41e4abd2-830c-488f-a1d5-88a88fd96892")
 		)
@@ -34658,6 +36198,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 35.306 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 35.306 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "335a6a52-86e5-4240-8bd1-cf2763b401a8")
 		)
@@ -34839,6 +36401,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 44.196 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 44.196 -97.028 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "407a86e5-aa47-4fde-9fe5-c124eeffa720")
 		)
@@ -34934,6 +36518,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at 15.24 -121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "APS0420M1R0A"
+			(at 16.51 -120.6501 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35284,8 +36879,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2960917"
+		(property "LCSC" "C98220"
 			(at 241.046 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 238.76 49.53 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-0710KL"
+			(at 238.76 49.53 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35389,6 +37006,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 302.26 -102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 304.038 -100.584 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at 304.038 -100.584 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35672,6 +37311,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 234.696 118.872 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at 234.696 118.872 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7bbf01d3-e40d-4cd4-b352-7ba0335bc80b")
 		)
@@ -35776,6 +37437,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 385.826 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 385.826 -115.062 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1fbb20a1-4d2f-4f1c-96f3-96c7dc4e8c00")
 		)
@@ -35860,6 +37543,28 @@
 			)
 		)
 		(property "LCSC" "C14663"
+			(at 246.634 75.692 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 246.634 75.692 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
 			(at 246.634 75.692 0)
 			(hide yes)
 			(show_name no)
@@ -36053,6 +37758,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF6802T5E"
+			(at 367.03 -115.5701 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "514922ad-0f65-4d86-b2ea-02d41de757b9")
 		)
@@ -36224,6 +37940,17 @@
 		)
 		(property "Sim.Pins" ""
 			(at -234.95 -133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USB4125-GF-A"
+			(at -234.95 -147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36406,8 +38133,30 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C22548"
 			(at 49.5299 -24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 48.26 -21.59 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-071KL"
+			(at 48.26 -21.59 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36512,6 +38261,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 351.79 -107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 354.076 -106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 354.076 -106.172 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36860,6 +38631,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 89.916 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL10A106MA8NRNC"
+			(at 89.916 -84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4d77e438-557b-497b-b842-8bf0f37dadee")
 		)
@@ -37019,6 +38812,39 @@
 				)
 			)
 		)
+		(property "MPN" "B3U-1000P"
+			(at 27.94 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "653-B3U-1000P"
+			(at 27.94 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C231329"
+			(at 27.94 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "17b749a8-025b-4200-bf2c-82ad6853a977")
 		)
@@ -37057,7 +38883,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "W25Q128JVS"
+		(property "Value" "GD25Q128ESIGR"
 			(at 228.6 133.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37079,7 +38905,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/1550/1/DS_00480_GD25Q128E_Rev1.2.pdf"
 			(at 217.17 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -37090,8 +38916,41 @@
 				)
 			)
 		)
-		(property "Description" "128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8"
+		(property "Description" "128Mbit SPI NOR flash, Standard/Dual/Quad SPI, 2.7-3.6V, SOP8 208mil (pin-compatible with W25Q128JVS)"
 			(at 217.17 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GD25Q128ESIGR"
+			(at 228.6 133.3499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "363-GD25Q128ESIGR"
+			(at 228.6 133.3499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2928891"
+			(at 228.6 133.3499 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37190,6 +39049,39 @@
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
 			(at 27.94 19.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-PH-K-S(LF)(SN)"
+			(at 27.94 15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "306-B2BPHKSLFSNPP"
+			(at 27.94 15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C131337"
+			(at 27.94 15.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37356,8 +39248,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2974086"
+		(property "LCSC" "C105588"
 			(at 187.706 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100RL"
+			(at 185.42 45.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0603FR-07100RL"
+			(at 185.42 45.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37447,7 +39361,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22775"
+		(property "LCSC" "C309621"
 			(at 91.44 -92.71 0)
 			(hide yes)
 			(show_name no)
@@ -37460,6 +39374,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 87.63 -93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RL0603FR-070R3L"
+			(at 91.44 -92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RL0603FR-070R3L"
+			(at 91.44 -92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37638,6 +39574,39 @@
 				)
 			)
 		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 66.802 -20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 66.802 -20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 66.802 -20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "9bfde465-f2df-4f02-8257-a9905251972f")
 		)
@@ -37732,6 +39701,28 @@
 		)
 		(property "Sim.Pins" ""
 			(at 25.4 -130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 27.686 -132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC603KRX7R9BB104"
+			(at 27.686 -132.588 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37882,6 +39873,28 @@
 				(justify left top)
 			)
 		)
+		(property "MPN" "DS2484R+T"
+			(at 264.922 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C124886"
+			(at 264.922 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "8b8e2e49-af83-4ed7-97f7-b3f5929d75db")
 		)
@@ -37997,6 +40010,17 @@
 				)
 			)
 		)
+		(property "MPN" "FRC0603F5101TS"
+			(at -55.372 -97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "20f0ca02-5c8c-4d05-8423-8760a2c68dda")
 		)
@@ -38078,6 +40102,39 @@
 		)
 		(property "Sim.Pins" "1=K 2=A"
 			(at 59.69 -19.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTST-C191KGKT"
+			(at 56.642 -17.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C191KGKT"
+			(at 56.642 -17.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C125098"
+			(at 56.642 -17.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38347,6 +40404,17 @@
 				)
 			)
 		)
+		(property "MPN" "0603WAF5101T5E"
+			(at -215.9 -120.6501 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "88397006-0ba8-4754-9f03-8cda9f0e58ef")
 		)
@@ -38428,8 +40496,30 @@
 				)
 			)
 		)
-		(property "Mouser" "FTSH-105-01-F-DV-K"
-			(at 45.72 85.09 0)
+		(property "MPN" "FTSH-105-01-F-DV-K"
+			(at 35.052 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "200-FTSH10501FDVK"
+			(at 35.052 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5382952"
+			(at 35.052 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

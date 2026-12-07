@@ -2776,6 +2776,39 @@
 				)
 			)
 		)
+		(property "MPN" "U.FL-R-SMT-1(10)"
+			(at 30.7732 67.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "798-U.FL-R-SMT-110"
+			(at 30.7732 67.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C88373"
+			(at 30.7732 67.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b35923db-6f1d-45cb-96f4-c560a17d4d3a")
 		)
