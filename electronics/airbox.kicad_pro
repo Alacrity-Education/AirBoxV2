@@ -701,7 +701,7 @@
         "uuid": "512e9957-9b26-460b-b40e-e78e43ac258f"
       }
     ],
-    "used_designators": "#PWR2,#PWR6-18,#PWR27,#PWR29,#PWR33-54,#PWR81-86,#PWR88-89,AE1,ANT1,C1-5,C9-12,C31-34,C40-41,C43-47,C57-61,D1-8,FB1,IC1,J2,J4-6,J9-10,J12-13,L2,L4-5,L8-10,Q1-2,R10,R14-17,R21,R27,R31-32,R34-41,SW1-4,U1-2,U4-7",
+    "used_designators": "#PWR1-18,#PWR20-22,#PWR25-27,#PWR29-30,#PWR32-54,#PWR62-89,AE1,ANT1,C1-5,C9-38,C40-61,D1-8,FB1,IC1,J1-6,J8-10,J12-13,JP2,L1-5,L7-10,Q1-2,Q6-9,R10,R12-41,SW1-4,TH1,U1-7,U10",
     "variants": []
   },
   "sheets": [
@@ -716,6 +716,18 @@
     [
       "83a15a86-9c9c-4bcd-b8d3-af55c98eaa7a",
       "GPS"
+    ],
+    [
+      "e99e3061-9f2d-4a69-bb2b-7036b7406e60",
+      "Sensors Lights"
+    ],
+    [
+      "41ce2ba5-8beb-431b-a8fc-34698def8962",
+      "Charger"
+    ],
+    [
+      "efc5f273-f839-4d47-a4c5-c1a10d20aa4b",
+      "Regulator"
     ]
   ],
   "text_variables": {},

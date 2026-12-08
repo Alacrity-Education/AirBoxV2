@@ -2987,7 +2987,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C5348184"
 			(at 104.14 76.2 0)
 			(hide yes)
 			(show_name no)
