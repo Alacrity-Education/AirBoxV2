@@ -554,7 +554,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "airbox.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
